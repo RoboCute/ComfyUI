@@ -2,13 +2,45 @@
 name = "ComfyUI"
 version = "0.19.1"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "GPL-3.0-only"
 requires-python = ">=3.10"
 
 [project.urls]
 homepage = "https://www.comfy.org/"
 repository = "https://github.com/comfyanonymous/ComfyUI"
 documentation = "https://docs.comfy.org/"
+
+[tool.setuptools]
+py-modules = [
+  "nodes",
+  "execution",
+  "server",
+  "folder_paths",
+  "node_helpers",
+  "latent_preview",
+  "comfyui_version",
+  "cuda_malloc",
+  "main",
+  "protocol",
+  "hook_breaker_ac10a0",
+  "new_updater",
+]
+
+[tool.setuptools.packages.find]
+include = [
+  "app*",
+  "comfy*",
+  "comfy_api*",
+  "comfy_api_nodes*",
+  "comfy_config*",
+  "comfy_execution*",
+  "comfy_extras*",
+  "api_server*",
+  "blueprints*",
+  "middleware*",
+  "alembic_db*",
+  "utils*",
+]
 
 [tool.ruff]
 lint.select = [
