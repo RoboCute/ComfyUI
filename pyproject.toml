@@ -4,6 +4,80 @@ version = "0.19.1"
 readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.11.8",
+    "alembic>=1.19.1",
+    "av>=14.2.0",
+    "blake3>=1.0.9",
+    "comfy-aimdo>=0.2.12",
+    "comfy-kitchen>=0.2.8",
+    "comfyui-embedded-docs==0.4.3",
+    "comfyui-frontend-package==1.42.11",
+    "comfyui-workflow-templates==0.9.54",
+    "einops>=0.8.2",
+    "filelock>=3.32.2",
+    "glfw>=2.10.2",
+    "kornia>=0.7.1",
+    "numpy>=1.25.0",
+    "pillow>=12.3.0",
+    "psutil>=7.2.2",
+    "pydantic~=2.0",
+    "pydantic-settings~=2.0",
+    "pyopengl>=3.1.10",
+    "pyyaml>=6.0.3",
+    "requests>=2.32.3",
+    "safetensors>=0.4.2",
+    "scipy>=1.15.3",
+    "sentencepiece>=0.2.2",
+    "simpleeval>=1.0.0",
+    "spandrel>=0.4.2",
+    "sqlalchemy>=2.0.51",
+    "tokenizers>=0.13.3",
+    "tqdm>=4.70.0",
+    "torchsde>=0.2.6",
+    "transformers>=4.50.3",
+    "yarl>=1.18.0",
+]
+
+[project.optional-dependencies]
+cu126 = [
+  "torch>=2.7.0",
+  "torchvision",
+  "torchaudio"
+]
+cu132 = [
+  "torch>=2.13.0",
+  "torchvision",
+  "torchaudio"
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cu126" },
+    { extra = "cu132" },
+  ],
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu132", extra = "cu132" },
+  { index = "pytorch-cu126", extra = "cu126" },
+]
+torchvision = [
+  { index = "pytorch-cu132", extra = "cu132" },
+  { index = "pytorch-cu126", extra = "cu126" },
+]
 
 [project.urls]
 homepage = "https://www.comfy.org/"
@@ -41,6 +115,7 @@ include = [
   "alembic_db*",
   "utils*",
 ]
+
 
 [tool.ruff]
 lint.select = [
